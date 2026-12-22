@@ -1,0 +1,205 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public creator profile metadata without PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "bio": { "type": "string" },
+        "website": { "type": "string" },
+        "avatarData": { "type": "string" },
+        "privateAccount": { "type": "boolean" },
+        "verified": { "type": "boolean" },
+        "suspended": { "type": "boolean" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "postsCount": { "type": "integer" },
+        "online": { "type": "boolean" },
+        "lastSeenAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "username", "displayName", "privateAccount", "verified", "suspended", "followersCount", "followingCount", "postsCount", "online", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private PII and user settings isolated per user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "darkMode": { "type": "boolean" },
+        "notifyLikes": { "type": "boolean" },
+        "notifyComments": { "type": "boolean" },
+        "notifyFollows": { "type": "boolean" },
+        "notifyMessages": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "darkMode", "notifyLikes", "notifyComments", "notifyFollows", "notifyMessages", "updatedAt"]
+    },
+    "FollowEdge": {
+      "title": "FollowEdge",
+      "description": "Follow relationship document.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "targetUserId": { "type": "string" },
+        "targetUsername": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "targetUserId", "targetUsername", "createdAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Social feed photo post or vertical 9:16 reel.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorDisplayName": { "type": "string" },
+        "authorAvatarData": { "type": "string" },
+        "mediaKind": { "type": "string", "enum": ["POST", "REEL"] },
+        "mediaType": { "type": "string", "enum": ["IMAGE", "VIDEO"] },
+        "mediaItems": { "type": "array" },
+        "videoUri": { "type": "string" },
+        "filterName": { "type": "string" },
+        "aspectRatio": { "type": "string" },
+        "caption": { "type": "string" },
+        "hashtags": { "type": "array" },
+        "taggedUsers": { "type": "array" },
+        "location": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "removed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["authorId", "authorUsername", "authorDisplayName", "mediaKind", "mediaType", "mediaItems", "caption", "hashtags", "taggedUsers", "likesCount", "commentsCount", "sharesCount", "visibility", "removed", "createdAt", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comment on a post or reel.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorAvatarData": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["postId", "authorId", "authorUsername", "text", "createdAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "24-hour story or profile highlight.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorAvatarData": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["IMAGE", "VIDEO"] },
+        "mediaData": { "type": "string" },
+        "videoUri": { "type": "string" },
+        "caption": { "type": "string" },
+        "highlightTitle": { "type": "string" },
+        "active": { "type": "boolean" },
+        "expiresAtEpochMs": { "type": "integer" },
+        "viewsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["authorId", "authorUsername", "mediaType", "mediaData", "active", "expiresAtEpochMs", "viewsCount", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct messaging thread between two users.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "memberNames": { "type": "object" },
+        "memberAvatars": { "type": "object" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageSenderId": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" },
+        "unreadCounts": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["memberUids", "memberNames", "lastMessageText", "lastMessageSenderId", "lastMessageAt", "unreadCounts", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Direct message within a conversation with denormalized memberUids.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["TEXT", "IMAGE", "VIDEO", "STORY_REPLY"] },
+        "mediaData": { "type": "string" },
+        "readBy": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["conversationId", "memberUids", "senderId", "text", "mediaType", "readBy", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification entry.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string" },
+        "actorId": { "type": "string" },
+        "actorUsername": { "type": "string" },
+        "actorAvatarData": { "type": "string" },
+        "type": { "type": "string", "enum": ["LIKE", "COMMENT", "FOLLOW", "FOLLOW_REQUEST", "MESSAGE", "SYSTEM"] },
+        "targetId": { "type": "string" },
+        "message": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["recipientId", "actorId", "actorUsername", "type", "message", "read", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "User moderation report for admin review.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "reporterUsername": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["POST", "REEL", "USER", "MESSAGE"] },
+        "targetId": { "type": "string" },
+        "targetSummary": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "RESOLVED", "DISMISSED"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Use FieldValue.serverTimestamp()" }
+      },
+      "required": ["reporterId", "reporterUsername", "targetType", "targetId", "targetSummary", "reason", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Public creator profiles." },
+    "/users/{userId}/private/info": { "schema": { "$ref": "#/entities/UserPrivateInfo" }, "description": "Private PII and preferences." },
+    "/users/{userId}/following/{targetId}": { "schema": { "$ref": "#/entities/FollowEdge" }, "description": "Outgoing follows." },
+    "/users/{userId}/followers/{followerId}": { "schema": { "$ref": "#/entities/FollowEdge" }, "description": "Incoming followers." },
+    "/users/{userId}/saved/{postId}": { "schema": "SavedPost", "description": "Bookmarked posts and reels." },
+    "/users/{userId}/blocked/{blockedId}": { "schema": "BlockedUser", "description": "Blocked accounts." },
+    "/users/{userId}/notifications/{notifId}": { "schema": { "$ref": "#/entities/NotificationItem" }, "description": "User notifications." },
+    "/posts/{postId}": { "schema": { "$ref": "#/entities/Post" }, "description": "Feed posts and reels." },
+    "/posts/{postId}/likes/{userId}": { "schema": "Like", "description": "Post likes." },
+    "/posts/{postId}/comments/{commentId}": { "schema": { "$ref": "#/entities/Comment" }, "description": "Post comments." },
+    "/stories/{storyId}": { "schema": { "$ref": "#/entities/Story" }, "description": "Stories and highlights." },
+    "/stories/{storyId}/viewers/{viewerId}": { "schema": "StoryViewer", "description": "Story viewers." },
+    "/conversations/{conversationId}": { "schema": { "$ref": "#/entities/Conversation" }, "description": "DM conversations." },
+    "/conversations/{conversationId}/messages/{messageId}": { "schema": { "$ref": "#/entities/Message" }, "description": "DM messages." },
+    "/reports/{reportId}": { "schema": { "$ref": "#/entities/Report" }, "description": "Moderation reports." },
+    "/admins/{adminId}": { "schema": "AdminRecord", "description": "Admin role directory." }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Luma",
+  "description": "Modern social media app for sharing photos, stories, vertical reels, and real-time direct messages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
